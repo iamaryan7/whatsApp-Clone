@@ -1,0 +1,80 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111b21;background:#d9dbd5}button,input{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#075e54 0 30%,#e9edef 30%)}.login-card{width:min(390px,100%);background:white;padding:32px;border-radius:12px;display:flex;flex-direction:column;gap:13px;box-shadow:0 8px 30px #0002}.logo{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#d9fdd3;color:#075e54;font-size:28px}.login-card h1{margin:0;color:#075e54}.login-card p,.modal-card p{margin:0;color:#667781;font-size:14px}.login-card label{font-size:13px;font-weight:bold;margin-top:8px}.login-card input,.modal-card input{padding:13px;border:1px solid #d5dcdf;border-radius:7px;outline:none}.login-card button,.modal-card>button[type=submit]{padding:13px;background:#075e54;color:white;border-radius:7px;font-weight:bold}.login-card small,.modal-card small{font-size:11px;color:#75858c}
+.app{height:100vh;max-width:1500px;margin:auto;background:white;display:grid;grid-template-columns:380px 1fr;box-shadow:0 0 20px #0002}.sidebar{min-width:0;border-right:1px solid #e9edef;display:flex;flex-direction:column}.side-header,.chat-header{height:62px;background:#f0f2f5;display:flex;align-items:center;padding:10px 15px;gap:11px}.profile{display:flex;align-items:center;gap:10px;font-size:13px;color:#41525a}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#dfe5e7;color:#53636a;font-weight:bold;flex:none}.avatar.me{background:#d9fdd3;color:#075e54}.header-actions{margin-left:auto;display:flex;gap:17px}.header-actions button{background:none;color:#54656d;font-size:25px}.search{margin:9px 12px;background:#f0f2f5;border-radius:8px;display:flex;align-items:center;padding:0 12px;gap:10px;color:#667781}.search input{width:100%;padding:11px 0;background:none;border:0;outline:none;font-size:13px}.tabs{display:flex;gap:8px;padding:0 12px;border-bottom:1px solid #e9edef}.tabs button{padding:7px 13px;margin:7px 0;border-radius:18px;background:#f0f2f5;color:#667781;font-size:13px}.tabs button.active{background:#d9fdd3;color:#075e54}.contact-list{flex:1;overflow:auto}.contact{display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #f3f4f4;cursor:pointer}.contact:hover,.contact.selected{background:#f0f2f5}.contact-info{flex:1;min-width:0}.contact-info strong{font-weight:500;font-size:15px}.contact-info p{font-size:12px;color:#667781;margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.side-note{text-align:center;padding:12px;color:#87969d;font-size:11px;border-top:1px solid #e9edef}
+.chat-area{min-width:0;position:relative;background:#efeae2}.welcome{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;border-bottom:6px solid #25d366;color:#667781}.welcome-icon{font-size:65px;color:#9aabb1}.welcome h2{font-weight:300;color:#41525a}.welcome p{font-size:14px}.chat-screen{height:100%;display:flex;flex-direction:column}.chat-header{border-bottom:1px solid #e9edef}.chat-heading{display:flex;flex-direction:column;gap:4px}.chat-heading strong{font-size:15px;font-weight:500}.chat-heading small{font-size:12px;color:#667781}.back{display:none;background:none;font-size:27px;color:#52636b}.messages{flex:1;overflow:auto;padding:22px clamp(12px,6vw,80px);display:flex;flex-direction:column;gap:8px;background-image:radial-gradient(#d7d0c5 .6px,transparent .6px);background-size:14px 14px}.bubble{max-width:min(75%,550px);padding:9px 11px;border-radius:8px;font-size:14px;line-height:1.4;overflow-wrap:anywhere;box-shadow:0 1px 1px #0001}.mine{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}.theirs{align-self:flex-start;background:white;border-top-left-radius:2px}.time{display:block;text-align:right;font-size:10px;color:#74838a;margin-top:4px}.message-form{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#f0f2f5}.message-form input{flex:1;min-width:0;border:0;border-radius:8px;padding:13px;outline:none}.emoji{background:none;font-size:22px;color:#667781}.send{width:42px;height:42px;border-radius:50%;background:#075e54;color:white;font-size:18px}
+.modal{position:fixed;inset:0;background:#0006;display:grid;place-items:center;padding:20px;z-index:3}.modal-card{position:relative;width:min(370px,100%);background:white;border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:12px}.modal-card h2{margin:0}.close{position:absolute;right:13px;top:8px;background:none;color:#667781;font-size:25px}
+@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{display:flex}.chat-area{display:none}.app.show-chat .sidebar{display:none}.app.show-chat .chat-area{display:block}.back{display:block}.messages{padding:14px 10px}.bubble{max-width:88%}}
+
+/* ===== Enhancements ===== */
+html,body{height:100%}
+.form-error{color:#c0392b;font-size:12px;min-height:0}.form-error:empty{display:none}
+.login-card button:hover,.modal-card>button[type=submit]:hover{background:#064c44}
+.login-card input:focus,.modal-card input:focus{border-color:#075e54;box-shadow:0 0 0 2px #075e5426}
+.header-actions button,.header-btn,.emoji,.back{border-radius:50%;transition:background .15s}
+.header-actions button{width:38px;height:38px;display:grid;place-items:center;line-height:1}
+.header-actions button:hover,.header-btn:hover,.emoji:hover,.back:hover{background:#00000012}
+.tabs button:hover{filter:brightness(.96)}
+.header-btn{margin-left:auto;background:none;color:#54656d;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.header-btn:hover{color:#c0392b}
+.empty-note{padding:18px;color:#667781;font-size:14px;margin:0}
+.contact{position:relative;transition:background .12s}
+.contact:focus-visible{outline:2px solid #25d366;outline-offset:-2px}
+.contact-del{background:none;color:#8696a0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;opacity:0;transition:opacity .12s,background .12s}
+.contact:hover .contact-del,.contact:focus-within .contact-del{opacity:1}
+.contact-del:hover{background:#00000012;color:#c0392b}
+@media(hover:none){.contact-del{opacity:.7}}
+
+.bubble{position:relative}
+.bubble .meta{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:4px}
+.bubble .time{margin:0;display:inline}
+.msg-actions{display:inline-flex;gap:2px;opacity:0;transition:opacity .12s}
+.bubble:hover .msg-actions,.bubble:focus-within .msg-actions{opacity:1}
+@media(hover:none){.msg-actions{opacity:.75}}
+.msg-btn{background:none;color:#667781;width:24px;height:22px;border-radius:5px;display:grid;place-items:center;padding:0}
+.msg-btn:hover{background:#0000001a;color:#111b21}
+.msg-btn[data-act=delete]:hover{color:#c0392b}
+.msg-link{color:#027eb5;text-decoration:underline;word-break:break-all}
+.msg-link:hover{color:#025a82}
+
+.message-form{position:relative}
+.emoji{width:40px;height:40px;display:grid;place-items:center;flex:none;padding:0;line-height:1}
+.send:hover{background:#064c44}
+.emoji-picker{position:absolute;left:12px;bottom:calc(100% + 6px);width:min(344px,calc(100vw - 24px));background:#fff;border-radius:12px;box-shadow:0 4px 24px #0003;z-index:5;overflow:hidden;display:flex;flex-direction:column}
+.emoji-tabs{display:flex;background:#f0f2f5;border-bottom:1px solid #e9edef}
+.emoji-tab{flex:1;background:none;padding:9px 0;font-size:18px;border-bottom:3px solid transparent;border-radius:0}
+.emoji-tab:hover{background:#00000010}
+.emoji-tab.active{border-bottom-color:#25d366;background:#fff}
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:8px;height:230px;overflow-y:auto;align-content:start}
+.emoji-item{background:none;font-size:23px;line-height:1;padding:6px 0;border-radius:8px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.emoji-item:hover{background:#f0f2f5;transform:scale(1.15)}
+.emoji-tab,.emoji,.emoji-item{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Arial,sans-serif}
+
+.check-row{display:flex;align-items:center;gap:9px;font-size:14px;color:#111b21;cursor:pointer;margin-top:4px}
+.check-row input{width:17px;height:17px;accent-color:#075e54}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.modal-actions button{padding:10px 18px;border-radius:7px;font-weight:bold}
+.btn-secondary{background:#f0f2f5;color:#41525a}.btn-secondary:hover{background:#e4e7ea}
+.btn-danger{background:#c0392b;color:#fff}.btn-danger:hover{background:#a53125}
+.modal-card h2{font-size:20px}
+.modal-card small:empty{display:none}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#111b21;color:#fff;padding:11px 18px;border-radius:8px;font-size:14px;box-shadow:0 4px 16px #0004;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@supports(height:100dvh){.app,.login-screen{height:100dvh}.login-screen{min-height:100dvh}}
+@media(max-width:700px){.contact-del{opacity:.7}.emoji-picker{left:8px}.emoji-grid{grid-template-columns:repeat(7,1fr);height:200px}.message-form{padding:8px 10px}.chat-header .chat-heading{min-width:0}.chat-heading strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ===== Demo OTP ===== */
+.fake-sms{background:#e7f6ec;border:1px dashed #25d366;border-radius:8px;padding:11px 13px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#111b21}
+.fake-sms-title{font-size:12px;font-weight:bold;color:#075e54}
+.fake-otp{font-size:22px;letter-spacing:5px;color:#075e54}
+.fake-sms small{font-size:11px;color:#667781}
+.otp-input{text-align:center;font-size:24px;letter-spacing:10px;font-weight:bold}
+.otp-links{display:flex;justify-content:space-between;gap:10px}
+.link-btn{background:none;color:#075e54;font-size:13px;font-weight:bold;padding:4px 0}
+.link-btn:hover:not(:disabled){text-decoration:underline}
+.link-btn:disabled{color:#8696a0;cursor:default}
+.login-screen{grid-template-columns:minmax(0,1fr)}
+.login-card .link-btn{background:none;color:#075e54;padding:4px 0;border-radius:0}
+.login-card .link-btn:disabled{color:#8696a0}
+.login-card .link-btn:hover:not(:disabled){background:none}

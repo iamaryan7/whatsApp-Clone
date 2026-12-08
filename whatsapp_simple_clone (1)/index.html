@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="logo">☎</div>
+      <h1>WhatsApp</h1>
+      <p>Enter your phone number to continue</p>
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" placeholder="+91 9876543210" required autocomplete="tel" aria-describedby="loginError">
+      <small id="loginError" class="form-error" role="alert"></small>
+      <button type="submit">Continue</button>
+      <small>Demo login — a fake OTP is generated on screen. No SMS is sent.</small>
+    </form>
+
+    <form id="otpForm" class="login-card hidden" autocomplete="off">
+      <div class="logo">✉</div>
+      <h1>Verify number</h1>
+      <p>Enter the 6-digit code sent to <strong id="otpPhone"></strong></p>
+      <div class="fake-sms" id="fakeSms" role="status">
+        <span class="fake-sms-title">📩 Demo SMS</span>
+        <span>Your WhatsApp code is <strong id="fakeOtp" class="fake-otp"></strong></span>
+        <small>Generated locally for demo — no real SMS is sent.</small>
+      </div>
+      <input id="otpInput" class="otp-input" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="••••••" autocomplete="one-time-code" aria-describedby="otpError" required>
+      <small id="otpError" class="form-error" role="alert"></small>
+      <button type="submit">Verify</button>
+      <div class="otp-links">
+        <button type="button" id="otpResend" class="link-btn" disabled>Resend code</button>
+        <button type="button" id="otpChange" class="link-btn">Change number</button>
+      </div>
+    </form>
+  </section>
+
+  <main id="app" class="app hidden">
+    <aside class="sidebar">
+      <header class="side-header">
+        <div class="profile"><span class="avatar me">W</span><span id="myNumber"></span></div>
+        <div class="header-actions">
+          <button id="addContactOpen" title="Add new contact" aria-label="Add new contact">＋</button>
+          <button id="logout" title="Log out" aria-label="Log out">⋮</button>
+        </div>
+      </header>
+      <div class="search"><span>⌕</span><input id="search" placeholder="Search or start a new chat"></div>
+      <div class="tabs" id="tabs"><button type="button" class="active" data-filter="all" title="All chats">All</button><button type="button" data-filter="unread" title="Unread chats">Unread</button><button type="button" data-filter="groups" title="Group chats">Groups</button></div>
+      <div id="contactList" class="contact-list"></div>
+      <div class="side-note">Personal demo chat</div>
+    </aside>
+
+    <section class="chat-area">
+      <div id="welcome" class="welcome">
+        <div class="welcome-icon">☎</div>
+        <h2>WhatsApp Web</h2>
+        <p>Select a contact and start chatting.</p>
+      </div>
+      <div id="chatScreen" class="chat-screen hidden">
+        <header class="chat-header">
+          <button id="back" class="back" type="button" title="Back to chats" aria-label="Back to chats">‹</button>
+          <span id="chatAvatar" class="avatar">?</span>
+          <div class="chat-heading"><strong id="chatName">Contact</strong><small id="chatPhone"></small></div>
+          <button id="deleteContact" class="header-btn" type="button" title="Delete contact" aria-label="Delete contact">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          </button>
+        </header>
+        <div id="messages" class="messages"></div>
+        <form id="messageForm" class="message-form">
+          <div id="emojiPicker" class="emoji-picker hidden" role="dialog" aria-label="Emoji picker">
+            <div id="emojiTabs" class="emoji-tabs"></div>
+            <div id="emojiGrid" class="emoji-grid"></div>
+          </div>
+          <button type="button" id="emojiBtn" class="emoji" title="Emoji" aria-label="Open emoji picker" aria-expanded="false">☺</button>
+          <input id="message" placeholder="Type a message" autocomplete="off">
+          <button class="send" type="submit" title="Send message" aria-label="Send message">➤</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="contactModal" class="modal hidden">
+    <form id="contactForm" class="modal-card">
+      <button type="button" id="closeModal" class="close" title="Close" aria-label="Close">×</button>
+      <h2>Add contact</h2>
+      <p>Save a contact on this device.</p>
+      <input id="contactName" placeholder="Contact name" required maxlength="40" autocomplete="off">
+      <input id="contactNumber" type="tel" placeholder="Phone number" required>
+      <button type="submit">Add contact</button>
+      <small id="contactError"></small>
+    </form>
+  </div>
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <h2 id="confirmTitle">Delete contact?</h2>
+      <p id="confirmText"></p>
+      <label id="historyRow" class="check-row"><input type="checkbox" id="deleteHistory" checked> <span id="historyLabel">Also delete chat history</span></label>
+      <small id="historyHint"></small>
+      <div class="modal-actions">
+        <button type="button" id="confirmCancel" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirmOk" class="btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
